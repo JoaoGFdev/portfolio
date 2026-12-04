@@ -13,10 +13,10 @@ export function ToggleTheme() {
       type="button"
       aria-label={t("toggleTheme")}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="relative grid size-10 place-items-center rounded-md text-muted transition-colors hover:bg-rule/60 hover:text-ink"
+      className="relative grid size-8 place-items-center rounded-md text-muted transition-colors hover:text-ink"
     >
-      <Sun aria-hidden className="size-5 dark:hidden" />
-      <Moon aria-hidden className="hidden size-5 dark:block" />
+      <Sun aria-hidden className="size-4 dark:hidden" />
+      <Moon aria-hidden className="hidden size-4 dark:block" />
     </button>
   )
 }

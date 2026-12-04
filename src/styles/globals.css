@@ -2,89 +2,125 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette drawn from the Espírito Santo flag: blue and pink on white. */
+/* Navy pages with pale ink and the Espírito Santo flag's pink as the one
+   accent. Dark mode only dims everything to a deeper navy. */
 :root {
-  --paper: #f7f8fa;
-  --ink: #10162f;
-  --muted: #566078;
-  --rule: #dce0e8;
-  --blue: #2d5bd7;
-  --pink: #e5487f;
+  --paper: #13214d;
+  --paper-deep: #1b2b5e;
+  --ink: #e8ecf8;
+  --muted: #9aa5c8;
+  --rule: #26366b;
+  --accent: #f29bbe;
+  --blue: var(--accent);
+  --pixel: #4a5fa6;
+  --pixel-hot: #f29bbe;
 }
 
 .dark {
-  --paper: #0c1226;
-  --ink: #e9ecf5;
-  --muted: #98a1b8;
-  --rule: #232b45;
-  --blue: #7c9bf7;
-  --pink: #f27aa5;
+  --paper: #0b1533;
+  --paper-deep: #131f47;
+  --ink: #dde3f4;
+  --muted: #8590b6;
+  --rule: #1c2955;
+  --accent: #f29bbe;
+  --pixel: #34488c;
+  --pixel-hot: #e98bb0;
 }
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  /* Older pages and the résumé call the link color "blue". */
   --color-blue: var(--blue);
-  --color-pink: var(--pink);
+  /* The résumé swaps in its own heading face through --font-heading. */
+  --font-display: var(--font-heading, var(--font-geist-sans)), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
 }
 
 @layer base {
-  html {
-    color-scheme: light;
-    scroll-behavior: smooth;
+  :root {
+    interpolate-size: allow-keywords;
   }
-  html.dark {
+  html {
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
   body {
     background: var(--paper);
     color: var(--ink);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.65;
   }
   :focus-visible {
-    outline: 2px solid var(--pink);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 3px;
   }
   ::selection {
-    background: color-mix(in srgb, var(--blue) 25%, transparent);
+    background: var(--accent);
+    color: var(--paper);
   }
   [id] {
     scroll-margin-top: 2rem;
   }
 }
 
-/* The one orchestrated moment: timeline bars draw in on load. */
-@keyframes bar-draw {
+/* Page load: each block fades up a few pixels, one after another. */
+@keyframes rise {
   from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+    opacity: 0;
+    transform: translateY(6px);
   }
 }
 
-.timeline-bar {
-  transform-origin: left center;
-  animation: bar-draw 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--row) * 70ms + 150ms);
+.rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+
+/* Experience rows: native disclosure, opened with a short height change. */
+.entry summary {
+  list-style: none;
+}
+.entry summary::-webkit-details-marker {
+  display: none;
+}
+.entry::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    content-visibility 260ms allow-discrete;
+}
+.entry[open]::details-content {
+  block-size: auto;
+}
+.entry-chevron {
+  transition: transform 200ms ease;
+}
+.entry[open] .entry-chevron {
+  transform: rotate(90deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .timeline-bar {
+  .rise {
     animation: none;
+  }
+  .entry::details-content,
+  .entry-chevron {
+    transition: none;
   }
 }
 
-/* Résumé: always the light palette on white, A4 pages for the PDF. */
+/* Résumé: its own white print palette and typefaces, whatever the theme. */
 .resume,
 .dark .resume {
   --paper: #ffffff;
@@ -92,6 +128,7 @@
   --muted: #566078;
   --rule: #dce0e8;
   --blue: #2d5bd7;
+  --font-heading: var(--font-bricolage);
   color-scheme: light;
 }
 

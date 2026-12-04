@@ -2,23 +2,16 @@ import "~/styles/globals.css"
 
 import { GeistSans } from "geist/font/sans"
 import { type Metadata } from "next"
-import { Bricolage_Grotesque } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { Provider } from "~/components/provider"
 import { routing } from "~/i18n/routing"
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["wdth", "opsz"],
-  variable: "--font-bricolage",
-  display: "swap",
-})
+import { siteName, siteUrl } from "~/lib/site"
 
 const baseMetadata: Metadata = {
-  metadataBase: new URL("https://www.joaogf.dev"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "João Guilherme Fonseca",
     template: "%s | JoaoGF",
@@ -27,6 +20,8 @@ const baseMetadata: Metadata = {
   classification: "Developer",
   category: "Web Development",
   keywords: [
+    "Full-stack development",
+    "Frontend development",
     "João Guilherme",
     "Frontend",
     "Full-stack",
@@ -85,6 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     ...baseMetadata,
+    title: { default: t("title"), template: `%s | ${siteName}` },
     description: t("description"),
     alternates: {
       canonical: `/${locale}`,
@@ -98,7 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "João Guilherme Fonseca",
       description: t("description"),
       url: `/${locale}`,
-      siteName: "JoaoGF",
+      siteName,
       locale: locale === "pt" ? "pt_BR" : "en_US",
       alternateLocale: locale === "pt" ? "en_US" : "pt_BR",
       type: "website",
@@ -118,7 +114,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       suppressHydrationWarning
     >
       <body
-        className={`${GeistSans.variable} ${bricolage.variable} min-h-screen font-sans antialiased`}
+        className={`${GeistSans.variable} min-h-screen antialiased`}
       >
         <Provider>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>

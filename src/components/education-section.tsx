@@ -7,19 +7,14 @@ export async function EducationSection() {
   const ts = await getTranslations("Sections")
 
   return (
-    <Section id="education" title={ts("education")}>
-      <article className="pt-1">
-        <h3 className="text-xl font-semibold">
-          {t("title")}
-          <span className="block text-lg font-normal text-blue">
-            {t("institution")}
-          </span>
-        </h3>
-        <p className="mt-2 flex flex-wrap gap-x-5 text-sm text-muted">
-          <span>{t("date")}</span>
-          <span>{t("city")}</span>
-        </p>
-      </article>
+    <Section id="education" title={ts("education")} order={3}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4">
+        <h3 className="font-medium">{t("title")}</h3>
+        <span className="text-sm text-muted tabular-nums">
+          {t("date").replace(" | ", " – ")}
+        </span>
+        <p className="text-sm text-muted">{t("institution")}</p>
+      </div>
     </Section>
   )
 }
