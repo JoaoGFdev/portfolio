@@ -1,15 +1,13 @@
 import { ArrowLeft } from "lucide-react"
 import { getTranslations } from "next-intl/server"
-import { type PropsWithChildren } from "react"
+import { type CSSProperties, type PropsWithChildren } from "react"
 
 import { Link } from "~/i18n/navigation"
 
 import { Footer } from "./footer"
-import { ToggleLocale } from "./toggle-locale"
-import { ToggleTheme } from "./toggle-theme"
+import { SiteFrame } from "./site-frame"
 
-// Frame for the short text pages (about, contact, privacy): same column,
-// type and footer as the home page, with a way back home.
+// Frame for the short text pages (about, contact, privacy).
 export async function PageShell({
   slug,
   title,
@@ -18,28 +16,23 @@ export async function PageShell({
   const t = await getTranslations("Nav")
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 md:py-10">
-      <div className="flex items-center justify-between gap-1">
+    <SiteFrame
+      localeHref={`/${slug}`}
+      start={
         <Link
           href="/"
-          className="text-muted hover:bg-rule/60 hover:text-ink inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors"
+          className="-ml-2 inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-muted transition-colors hover:text-ink"
         >
-          <ArrowLeft aria-hidden className="size-4" />
+          <ArrowLeft aria-hidden className="size-3.5" />
           {t("home")}
         </Link>
-        <div className="flex gap-1">
-          <ToggleLocale href={`/${slug}`} />
-          <ToggleTheme />
-        </div>
-      </div>
-
-      <main>
-        <h1 className="font-display mt-10 text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.95] font-extrabold tracking-[-0.025em] [font-stretch:75%] md:mt-16">
-          {title}
-        </h1>
-        <div className="mt-8 max-w-[65ch] space-y-5">{children}</div>
+      }
+    >
+      <main className="rise" style={{ "--i": 0 } as CSSProperties}>
+        <h1 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h1>
+        <div className="mt-6 space-y-4">{children}</div>
       </main>
-      <Footer />
-    </div>
+      <Footer order={1} />
+    </SiteFrame>
   )
 }

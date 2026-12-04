@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server"
 import { routing } from "~/i18n/routing"
 import { personName } from "~/lib/site"
 
-// Share card in the site's light palette: name, role and domain.
+// Share card in the site's navy palette: name, role and domain.
 
 export const alt = `${personName}, full-stack developer`
 export const size = { width: 1200, height: 630 }
@@ -34,13 +34,13 @@ export default async function Image({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#f7f8fa",
-          color: "#10162f",
+          background: "#16275c",
+          color: "#eef1fa",
         }}
       >
         <div style={{ display: "flex", gap: 14 }}>
-          <div style={{ width: 120, height: 10, background: "#2d5bd7" }} />
-          <div style={{ width: 60, height: 10, background: "#e5487f" }} />
+          <div style={{ width: 120, height: 10, background: "#eef1fa" }} />
+          <div style={{ width: 60, height: 10, background: "#f29bbe" }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
@@ -53,11 +53,11 @@ export default async function Image({
           >
             {personName}
           </div>
-          <div style={{ marginTop: 28, fontSize: 44, color: "#566078" }}>
+          <div style={{ marginTop: 28, fontSize: 44, color: "#a9b4d6" }}>
             {`${t("role")} · ${t("location")}`}
           </div>
         </div>
-        <div style={{ fontSize: 34, fontWeight: 600, color: "#2d5bd7" }}>
+        <div style={{ fontSize: 34, fontWeight: 600, color: "#f29bbe" }}>
           joaogf.dev
         </div>
       </div>

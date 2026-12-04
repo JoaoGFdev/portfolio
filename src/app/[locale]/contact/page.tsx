@@ -38,23 +38,23 @@ export default async function ContactPage({ params }: Props) {
       {body.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
-      <h2 className="font-display pt-6 text-3xl font-bold tracking-[-0.015em] [font-stretch:85%]">
+      <h2 className="pt-6 text-sm font-medium text-muted">
         {t("channels")}
       </h2>
-      <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-[8rem_1fr]">
+      <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[7rem_1fr]">
         {channels.map(({ label, href, text }) => (
           <div key={label} className="contents">
-            <dt className="font-semibold">{label}</dt>
-            <dd className="-mt-3 sm:mt-0">
+            <dt className="text-muted">{label}</dt>
+            <dd className="-mt-2 mb-2 sm:m-0">
               {href ? (
                 <a
                   href={href}
-                  className="text-blue decoration-blue/30 hover:decoration-blue font-medium underline underline-offset-4"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
                 >
                   {text}
                 </a>
               ) : (
-                <span className="text-muted">{text}</span>
+                <span>{text}</span>
               )}
             </dd>
           </div>

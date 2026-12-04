@@ -1,10 +1,20 @@
+import { GeistSans } from "geist/font/sans"
 import { type Metadata } from "next"
+import { Bricolage_Grotesque } from "next/font/google"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { projects, type Role, skillGroups, work } from "~/data/career"
 
 // Print layout for the PDF résumé (`pnpm cv`). Single column and real text so
 // applicant tracking systems can parse it; always light, whatever the theme.
+
+// The résumé keeps its own print typefaces, separate from the site's.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["wdth", "opsz"],
+  variable: "--font-bricolage",
+  display: "swap",
+})
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -78,7 +88,7 @@ export default async function ResumePage({ params }: Props) {
   )
 
   return (
-    <div className="resume mx-auto max-w-[210mm] bg-paper px-[16mm] py-[14mm] text-[9.5pt] leading-[1.42] text-ink print:max-w-none print:p-0">
+    <div className={`${GeistSans.variable} ${bricolage.variable} resume mx-auto font-sans max-w-[210mm] bg-paper px-[16mm] py-[14mm] text-[9.5pt] leading-[1.42] text-ink print:max-w-none print:p-0`}>
       <header>
         <h1 className="font-display text-[26pt] leading-none font-extrabold tracking-[-0.02em] [font-stretch:75%]">
           João Guilherme Fonseca

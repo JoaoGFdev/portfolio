@@ -1,4 +1,4 @@
-import { projects, skillGroups, work } from "~/data/career"
+import { projects, work } from "~/data/career"
 import { type Locale } from "~/i18n/routing"
 
 import en from "../../messages/en.json"
@@ -115,16 +115,6 @@ function home(locale: Locale) {
     const p = m.ProjectsSection[key]
     out.push(`### ${p.name}`, p.description, `Stack: ${p.skills}`)
   }
-
-  out.push(`## ${m.Sections.skills}`)
-  out.push(
-    Object.entries(skillGroups)
-      .map(
-        ([group, items]) =>
-          `- **${m.SkillsSection[group as keyof typeof skillGroups]}:** ${items.join(", ")}`,
-      )
-      .join("\n"),
-  )
 
   const e = m.EducationSection
   out.push(

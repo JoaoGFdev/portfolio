@@ -19,7 +19,7 @@ describe("prefersMarkdown", () => {
 })
 
 describe("pageMarkdown", () => {
-  it("renders the home page with experience, projects, skills and education", () => {
+  it("renders the home page with experience, projects and education", () => {
     const md = pageMarkdown("en", "")
     expect(md).toMatch(/^# João Guilherme Fonseca\n/)
     expect(md).toContain("## Experience")
@@ -28,7 +28,7 @@ describe("pageMarkdown", () => {
     expect(md).toContain("## Projects")
     expect(md).toContain("### Personal Apps")
     expect(md).not.toContain("Playlist Bridge")
-    expect(md).toContain("- **Frontend:** TypeScript")
+    expect(md).not.toContain("## Skills")
     expect(md).toContain("## Education")
     expect(md).toContain("mailto:me@joaogf.dev")
     expect(md).toContain("https://www.joaogf.dev/llms.txt")

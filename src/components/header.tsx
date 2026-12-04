@@ -1,62 +1,41 @@
 import { FileText, Github, Linkedin, Mail } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
+import { type CSSProperties } from "react"
 
-import { ToggleLocale } from "./toggle-locale"
-import { ToggleTheme } from "./toggle-theme"
-
-const links = [
-  { href: "https://github.com/JoaoGFdev", label: "GitHub", Icon: Github },
-  {
-    href: "https://www.linkedin.com/in/joaogfonseca/",
-    label: "LinkedIn",
-    Icon: Linkedin,
-  },
-  { href: "mailto:me@joaogf.dev", label: "me@joaogf.dev", Icon: Mail },
-]
+import { type Locale } from "~/i18n/routing"
+import { email, profiles, resumePdf } from "~/lib/site"
 
 export async function Header() {
   const t = await getTranslations("Header")
-  const tr = await getTranslations("Resume")
-  const resume = {
-    href:
-      (await getLocale()) === "pt"
-        ? "/cv/joao-guilherme-fonseca-curriculo.pdf"
-        : "/cv/joao-guilherme-fonseca-resume.pdf",
-    label: tr("download"),
-    Icon: FileText,
-  }
+  const th = await getTranslations("Home")
+  const locale = (await getLocale()) as Locale
+
+  const links = [
+    { href: `mailto:${email}`, label: email, Icon: Mail, iconOnly: false },
+    { href: resumePdf[locale], label: th("resume"), Icon: FileText, iconOnly: false },
+    { href: profiles.github, label: "GitHub", Icon: Github, iconOnly: true },
+    { href: profiles.linkedin, label: "LinkedIn", Icon: Linkedin, iconOnly: true },
+  ]
 
   return (
-    <header>
-      <div className="flex justify-end gap-1">
-        <ToggleLocale />
-        <ToggleTheme />
-      </div>
-
-      <h1 className="mt-10 font-display text-[clamp(2.75rem,9vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.025em] [font-stretch:75%] md:mt-16">
-        João Guilherme
-        <br />
-        Fonseca
+    <header className="rise" style={{ "--i": 0 } as CSSProperties}>
+      <h1 className="text-2xl font-semibold tracking-[-0.02em]">
+        João Guilherme Fonseca
       </h1>
+      <p className="mt-1 text-muted">{th("lede")}</p>
+      <p className="mt-6">{t("description")}</p>
 
-      <p className="mt-6 text-xl font-medium md:text-2xl">
-        {t("role")}
-        <span className="block text-base font-normal text-muted md:text-lg">
-          {t("location")}
-        </span>
-      </p>
-
-      <p className="mt-6 max-w-[62ch] text-muted">{t("description")}</p>
-
-      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-        {[...links, resume].map(({ href, label, Icon }) => (
+      <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        {links.map(({ href, label, Icon, iconOnly }) => (
           <li key={href}>
             <a
               href={href}
-              className="inline-flex items-center gap-2 font-medium text-blue underline decoration-blue/30 underline-offset-4 hover:decoration-blue"
+              aria-label={iconOnly ? label : undefined}
+              title={iconOnly ? label : undefined}
+              className="group inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"
             >
-              <Icon aria-hidden className="size-4" />
-              {label}
+              <Icon aria-hidden className="size-4 text-muted transition-colors group-hover:text-accent" />
+              {iconOnly ? null : label}
             </a>
           </li>
         ))}

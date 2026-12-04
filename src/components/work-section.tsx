@@ -1,102 +1,92 @@
-import { getTranslations } from "next-intl/server"
+import { ChevronRight } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { type Role, work } from "~/data/career"
+import { formatTenure, totalMonths } from "~/lib/tenure"
 
 import { Description, Section, Stack } from "./section"
 
 type T = Awaited<ReturnType<typeof getTranslations<"WorkExperienceSection">>>
 
-function RoleMeta({ t, role }: { t: T; role: Role }) {
-  return (
-    <p className="mt-2 flex flex-wrap gap-x-5 text-sm text-muted">
-      <span className={role.end === null ? "font-medium text-ink" : ""}>
-        {t(`${role.key}.date`)}
-      </span>
-      <span>{t(`${role.key}.type`)}</span>
-      <span>{t(`${role.key}.location`)}</span>
-    </p>
-  )
-}
-
 function RoleBody({ t, role }: { t: T; role: Role }) {
   return (
     <>
-      <div className="mt-4">
-        <Description text={t(`${role.key}.description`)} />
-      </div>
+      <p className="mb-3 text-[0.8125rem] text-muted">
+        {t(`${role.key}.type`)}, {t(`${role.key}.location`)}
+      </p>
+      <Description text={t(`${role.key}.description`)} />
       <Stack items={t(`${role.key}.skills`)} />
     </>
   )
 }
 
+// One row per employer: name, role and dates, opening to the details. The
+// latest job starts open.
 export async function WorkSection() {
   const t = await getTranslations("WorkExperienceSection")
   const ts = await getTranslations("Sections")
+  const locale = await getLocale()
 
   return (
-    <Section id="experience" title={ts("experience")}>
-      <div className="divide-y divide-rule">
-        {work.map(({ id, roles }) => {
-          const [latest] = roles
+    <Section id="experience" title={ts("experience")} order={1}>
+      <ul className="-mx-3">
+        {work.map(({ id, roles }, row) => {
+          const latest = roles[0]!
+          const first = roles[roles.length - 1]!
+          const start = t(`${first.key}.date`).split(" | ")[0]
+          const end = t(`${latest.key}.date`).split(" | ")[1]
 
-          if (roles.length === 1) {
-            return (
-              <article key={id} id={id} className="py-8 first:pt-1 last:pb-0">
-                <h3 className="text-xl font-semibold">
-                  {t(`${latest!.key}.role`)}
-                  <span className="block text-lg font-normal text-blue">
-                    {t(`${latest!.key}.name`)}
-                  </span>
-                </h3>
-                <RoleMeta t={t} role={latest!} />
-                <RoleBody t={t} role={latest!} />
-              </article>
-            )
-          }
-
-          // Several roles at one employer: a single entry whose roles are
-          // joined by a line, newest at the top, so the change reads as one path.
           return (
-            <article key={id} id={id} className="py-8 first:pt-1 last:pb-0">
-              <h3 className="text-xl font-semibold text-blue">
-                {t(`${latest!.key}.name`)}
-              </h3>
-              <p className="mt-1 max-w-[65ch] text-muted">
-                {t(`transitions.${id}`)}
-              </p>
-
-              <ol className="mt-6">
-                {roles.map((role, i) => (
-                  <li
-                    key={role.key}
-                    className="relative pb-8 pl-7 last:pb-0"
-                  >
-                    {i < roles.length - 1 && (
-                      <span
-                        aria-hidden
-                        className="absolute top-3 bottom-0 left-[5px] w-0.5 bg-rule"
-                      />
-                    )}
-                    <span
+            <li key={id} id={id}>
+              <details className="entry group rounded-lg transition-colors open:bg-paper-deep/60" open={row === 0}>
+                <summary className="grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] gap-x-4 rounded-lg px-3 py-2.5 transition-colors hover:bg-paper-deep/60">
+                  <span className="flex min-w-0 items-center gap-1.5 font-medium">
+                    <ChevronRight
                       aria-hidden
-                      className={`absolute top-[0.45rem] left-0 size-3 rounded-full border-2 ${
-                        i === 0
-                          ? "border-blue bg-blue"
-                          : "border-blue/50 bg-paper"
-                      }`}
+                      className="entry-chevron -ml-1 size-3.5 shrink-0 text-muted"
                     />
-                    <h4 className="text-lg font-semibold">
-                      {t(`${role.key}.role`)}
-                    </h4>
-                    <RoleMeta t={t} role={role} />
-                    <RoleBody t={t} role={role} />
-                  </li>
-                ))}
-              </ol>
-            </article>
+                    {t(`${latest.key}.name`)}
+                  </span>
+                  <span className="text-sm text-muted tabular-nums">
+                    {start} – {end}
+                  </span>
+                  <span className="pl-[1.125rem] text-sm text-muted">
+                    {t(`${latest.key}.role`)}
+                  </span>
+                  <span className="text-right text-[0.8125rem] text-muted/80">
+                    {formatTenure(totalMonths(roles), locale)}
+                  </span>
+                </summary>
+
+                <div className="px-3 pt-1 pb-4 pl-[1.875rem]">
+                  {roles.length === 1 ? (
+                    <RoleBody t={t} role={latest} />
+                  ) : (
+                    <div className="space-y-6">
+                      <p className="text-muted">
+                        {t(`transitions.${id}` as "transitions.uvv")}
+                      </p>
+                      {roles.map((role) => (
+                        <div key={role.key}>
+                          <p className="font-medium">
+                            {t(`${role.key}.role`)}
+                            <span className="ml-2 text-sm font-normal text-muted">
+                              {t(`${role.key}.date`)}
+                            </span>
+                          </p>
+                          <div className="mt-1">
+                            <RoleBody t={t} role={role} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
+            </li>
           )
         })}
-      </div>
+      </ul>
     </Section>
   )
 }

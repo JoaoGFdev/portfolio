@@ -90,12 +90,6 @@
       "uvv": "I started in game development with Unity and moved into backend work."
     }
   },
-  "Timeline": {
-    "caption": "Career from 2018 to today: each bar is a role or my degree. Select one to see the details.",
-    "now": "today",
-    "education": "Degree",
-    "transition": "Career change"
-  },
   "ProjectsSection": {
     "personalApps": {
       "name": "Personal Apps",
@@ -173,5 +167,9 @@
   "NotFound": {
     "title": "Page not found",
     "body": "There is no page at this address on joaogf.dev. It may have moved, or the link may be mistyped."
+  },
+  "Home": {
+    "lede": "Full-stack developer in Vila Velha, Brazil.",
+    "resume": "Résumé (PDF)"
   }
 }

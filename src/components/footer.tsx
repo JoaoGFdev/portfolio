@@ -1,32 +1,31 @@
 import { getTranslations } from "next-intl/server"
+import { type CSSProperties } from "react"
 
 import { Link } from "~/i18n/navigation"
+import { email } from "~/lib/site"
 
 const pages = ["about", "contact", "privacy"] as const
 
-export async function Footer() {
+export async function Footer({ order = 4 }: { order?: number }) {
   const t = await getTranslations("Footer")
   const tn = await getTranslations("Nav")
 
   return (
-    <footer className="mt-24 border-t border-rule pt-10 pb-4">
-      <p className="font-display text-3xl font-bold tracking-[-0.015em] [font-stretch:85%] md:text-4xl">
-        {t("cta")}
+    <footer className="rise mt-20 border-t border-rule pt-8 pb-4" style={{ "--i": order } as CSSProperties}>
+      <p>
+        {t("cta")}{" "}
+        <a
+          href={`mailto:${email}`}
+          className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+        >
+          {email}
+        </a>
       </p>
-      <a
-        href="mailto:me@joaogf.dev"
-        className="mt-3 inline-block text-lg font-medium text-blue underline decoration-blue/30 underline-offset-4 hover:decoration-blue"
-      >
-        {t("email")}
-      </a>
-      <nav aria-label="joaogf.dev" className="mt-10">
-        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+      <nav aria-label="joaogf.dev" className="mt-6">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-muted">
           {pages.map((page) => (
             <li key={page}>
-              <Link
-                href={`/${page}`}
-                className="underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-muted"
-              >
+              <Link href={`/${page}`} className="transition-colors hover:text-ink">
                 {tn(page)}
               </Link>
             </li>

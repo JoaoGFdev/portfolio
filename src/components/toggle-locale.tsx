@@ -15,7 +15,7 @@ export async function ToggleLocale({ href = "/" }: { href?: string }) {
       hrefLang={other}
       lang={other}
       aria-label={t("toggleLocale")}
-      className="grid h-10 place-items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-rule/60 hover:text-ink"
+      className="grid h-8 place-items-center rounded-md px-2 text-sm text-muted transition-colors hover:text-ink"
     >
       {t("localeLabel")}
     </Link>

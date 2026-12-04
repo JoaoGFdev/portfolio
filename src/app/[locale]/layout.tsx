@@ -2,7 +2,6 @@ import "~/styles/globals.css"
 
 import { GeistSans } from "geist/font/sans"
 import { type Metadata } from "next"
-import { Bricolage_Grotesque } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -10,13 +9,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Provider } from "~/components/provider"
 import { routing } from "~/i18n/routing"
 import { siteName, siteUrl } from "~/lib/site"
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["wdth", "opsz"],
-  variable: "--font-bricolage",
-  display: "swap",
-})
 
 const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -122,7 +114,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       suppressHydrationWarning
     >
       <body
-        className={`${GeistSans.variable} ${bricolage.variable} min-h-screen font-sans antialiased`}
+        className={`${GeistSans.variable} min-h-screen antialiased`}
       >
         <Provider>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
