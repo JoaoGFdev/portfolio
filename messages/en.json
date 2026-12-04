@@ -97,10 +97,10 @@
     "transition": "Career change"
   },
   "ProjectsSection": {
-    "playlist": {
-      "name": "Playlist Bridge",
-      "description": "Web app that copies playlists between Spotify and YouTube. It surfaces music-video matches for review, creates private playlists, and resumes transfers interrupted by API quotas or dropped connections.",
-      "skills": "TanStack Start, Clerk, Drizzle, Cloudflare Workers, D1"
+    "personalApps": {
+      "name": "Personal Apps",
+      "description": "Private web app I built for my household and use every day. A subscription tracker splits shared plans and records who owes what each month, and a shared home space handles tasks, shopping lists, and plant watering, with AI health checks from a photo of each plant. An OAuth-protected MCP server lets AI agents such as Claude check today's tasks, log waterings, or update subscriptions.",
+      "skills": "TanStack Start, Cloudflare Workers, D1, R2, Workers AI, Clerk, Drizzle, Effect, MCP"
     },
     "automation": {
       "name": "Automation tools",
@@ -120,12 +120,58 @@
     "email": "Write to me@joaogf.dev"
   },
   "Metadata": {
-    "description": "João Guilherme Fonseca, full-stack developer: web, mobile, and AI products."
+    "description": "João Guilherme Fonseca, full-stack developer: web, mobile, and AI products.",
+    "title": "João Guilherme Fonseca | Full-stack developer"
   },
   "Resume": {
     "title": "Résumé",
     "download": "Download résumé (PDF)",
     "summary": "Summary",
     "website": "joaogf.dev"
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy"
+  },
+  "About": {
+    "title": "About",
+    "description": "About João Guilherme Fonseca, a full-stack developer in Vila Velha, Brazil, building web, mobile, and AI products.",
+    "body": [
+      "I'm João Guilherme Fonseca, a full-stack developer based in Vila Velha, Espírito Santo, Brazil. I build products end to end: web and mobile interfaces, databases, integrations, infrastructure, and AI features that run in production.",
+      "My path into software started in 2019 in a virtual reality research project at the University of Vila Velha (UVV), where I learned Unity and C# while prototyping interfaces. From there I moved into backend work with .NET and Node.js, then into frontend and mobile roles with React, React Native, and Expo. I hold a bachelor's degree in Computer Science from UVV (2018 to 2023).",
+      "Today I work as a full-stack developer at Acelera Concursos, where I build a multi-tenant education platform and its AI tutor with TypeScript, Next.js, Supabase, and the Vercel AI SDK. I care about architecture, access security, cost, and quality, and I enjoy writing small command-line tools that turn tedious checklists into a single guided command.",
+      "I work in Portuguese and English. This site is my portfolio and résumé: it lists my experience, projects, and skills, and links to a downloadable PDF résumé."
+    ]
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "How to contact João Guilherme Fonseca about full-stack, frontend, or mobile roles and projects.",
+    "body": [
+      "Email is the best way to reach me: me@joaogf.dev.",
+      "I'm open to conversations about full-stack, frontend, and mobile roles, and about freelance or contract projects involving web apps, React Native apps, Supabase backends, or AI features. A short note about the role or project, the stack, and the timeline helps me give you a useful answer quickly.",
+      "I'm based in Vila Velha, Espírito Santo, Brazil (UTC−3), and I'm happy to talk in Portuguese or English. You can also find my work history on LinkedIn and my code on GitHub."
+    ],
+    "channels": "Channels",
+    "email": "Email",
+    "location": "Location"
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "description": "What data joaogf.dev collects, why, and how to ask about it.",
+    "updated": "Last updated: December 4, 2026",
+    "body": [
+      "This site is a personal portfolio. It has no accounts, no forms, and no advertising, and it does not sell or share personal data.",
+      "Analytics: the site uses Vercel Web Analytics and Vercel Speed Insights to count page views and measure loading performance. They work without cookies and report aggregated data that does not identify individual visitors.",
+      "Preferences: your theme choice (light, dark, or system) is stored in your browser's local storage, and your language choice is stored in a NEXT_LOCALE cookie so the home page opens in the language you picked. Neither is used for tracking.",
+      "Hosting: the site is hosted on Vercel, which processes standard request data such as IP address and user agent to deliver pages and protect against abuse.",
+      "Email: if you write to me@joaogf.dev, I use your address and message only to reply, and I don't add you to any mailing list.",
+      "Questions about this policy, or requests about your data, can be sent to me@joaogf.dev."
+    ]
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address on joaogf.dev. It may have moved, or the link may be mistyped."
   }
 }

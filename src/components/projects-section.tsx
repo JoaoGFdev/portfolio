@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server"
 
-import { Section, Stack } from "./section"
+import { projects } from "~/data/career"
 
-const projects = ["playlist", "automation"] as const
+import { Section, Stack } from "./section"
 
 export async function ProjectsSection() {
   const t = await getTranslations("ProjectsSection")

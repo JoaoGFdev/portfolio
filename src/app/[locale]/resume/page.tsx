@@ -1,7 +1,7 @@
 import { type Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
-import { type Role, skillGroups, work } from "~/data/career"
+import { projects, type Role, skillGroups, work } from "~/data/career"
 
 // Print layout for the PDF résumé (`pnpm cv`). Single column and real text so
 // applicant tracking systems can parse it; always light, whatever the theme.
@@ -150,7 +150,7 @@ export default async function ResumePage({ params }: Props) {
 
       <Heading>{ts("projects")}</Heading>
       <div className="space-y-[6pt]">
-        {(["playlist", "automation"] as const).map((key) => (
+        {projects.map((key) => (
           <section key={key} className="break-inside-avoid">
             <p className="font-semibold">{tp(`${key}.name`)}</p>
             <p>{tp(`${key}.description`)}</p>

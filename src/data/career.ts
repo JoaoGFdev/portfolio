@@ -34,6 +34,9 @@ export const education = {
   end: "2023-12",
 } as const satisfies Role
 
+// Project keys in ProjectsSection messages, in display order.
+export const projects = ["personalApps", "automation"] as const
+
 export const skillGroups = {
   frontend: [
     "TypeScript",

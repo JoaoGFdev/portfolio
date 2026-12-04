@@ -2,15 +2,15 @@ import { getLocale, getTranslations } from "next-intl/server"
 
 import { Link } from "~/i18n/navigation"
 
-export async function ToggleLocale() {
+export async function ToggleLocale({ href = "/" }: { href?: string }) {
   const t = await getTranslations("Header")
   const other = (await getLocale()) === "pt" ? "en" : "pt"
 
-  // A prefetched link to the other static page; next-intl also stores the
-  // choice in the NEXT_LOCALE cookie so "/" remembers it.
+  // A prefetched link to the same page in the other language; next-intl also
+  // stores the choice in the NEXT_LOCALE cookie so "/" remembers it.
   return (
     <Link
-      href="/"
+      href={href}
       locale={other}
       hrefLang={other}
       lang={other}

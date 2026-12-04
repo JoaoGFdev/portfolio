@@ -97,10 +97,10 @@
 		"transition": "Transição de carreira"
 	},
 	"ProjectsSection": {
-		"playlist": {
-			"name": "Playlist Bridge",
-			"description": "App web para copiar playlists entre Spotify e YouTube. Mostra as correspondências de clipes para revisão, cria playlists privadas e retoma transferências interrompidas por cota de API ou queda de conexão.",
-			"skills": "TanStack Start, Clerk, Drizzle, Cloudflare Workers, D1"
+		"personalApps": {
+			"name": "Personal Apps",
+			"description": "App web privado que construí para a minha casa e uso todos os dias. Um controle de assinaturas divide os planos compartilhados e registra quem deve quanto a cada mês, e um espaço compartilhado da casa cuida de tarefas, listas de compras e rega de plantas, com análise de saúde por IA a partir de uma foto de cada planta. Um servidor MCP protegido por OAuth permite que agentes de IA como o Claude consultem as tarefas do dia, registrem regas ou atualizem assinaturas.",
+			"skills": "TanStack Start, Cloudflare Workers, D1, R2, Workers AI, Clerk, Drizzle, Effect, MCP"
 		},
 		"automation": {
 			"name": "Ferramentas de automação",
@@ -120,12 +120,58 @@
 		"email": "Escreva para me@joaogf.dev"
 	},
 	"Metadata": {
-		"description": "João Guilherme Fonseca, desenvolvedor full-stack: produtos web, mobile e de IA."
+		"description": "João Guilherme Fonseca, desenvolvedor full-stack: produtos web, mobile e de IA.",
+		"title": "João Guilherme Fonseca | Desenvolvedor full-stack"
 	},
 	"Resume": {
 		"title": "Currículo",
 		"download": "Baixar currículo (PDF)",
 		"summary": "Resumo",
 		"website": "joaogf.dev"
+	},
+	"Nav": {
+		"home": "Início",
+		"about": "Sobre",
+		"contact": "Contato",
+		"privacy": "Privacidade"
+	},
+	"About": {
+		"title": "Sobre",
+		"description": "Sobre João Guilherme Fonseca, desenvolvedor full-stack em Vila Velha, Brasil, que constrói produtos web, mobile e de IA.",
+		"body": [
+			"Sou João Guilherme Fonseca, desenvolvedor full-stack em Vila Velha, Espírito Santo, Brasil. Construo produtos de ponta a ponta: interfaces web e mobile, banco de dados, integrações, infraestrutura e funcionalidades de IA em produção.",
+			"Meu caminho no software começou em 2019, em um projeto de pesquisa em realidade virtual na Universidade de Vila Velha (UVV), onde aprendi Unity e C# prototipando interfaces. Depois migrei para o backend com .NET e Node.js e, em seguida, para vagas de frontend e mobile com React, React Native e Expo. Sou bacharel em Ciência da Computação pela UVV (2018 a 2023).",
+			"Hoje trabalho como desenvolvedor full-stack na Acelera Concursos, onde construo uma plataforma educacional multi-tenant e o tutor de IA dos alunos com TypeScript, Next.js, Supabase e Vercel AI SDK. Me importo com arquitetura, segurança de acesso, custos e qualidade, e gosto de criar pequenas ferramentas de linha de comando que trocam um passo a passo trabalhoso por um único comando guiado.",
+			"Trabalho em português e inglês. Este site é meu portfólio e currículo: reúne minha experiência, projetos e habilidades, com link para o currículo em PDF."
+		]
+	},
+	"Contact": {
+		"title": "Contato",
+		"description": "Como entrar em contato com João Guilherme Fonseca sobre vagas e projetos full-stack, frontend ou mobile.",
+		"body": [
+			"A melhor forma de falar comigo é por e-mail: me@joaogf.dev.",
+			"Estou aberto a conversar sobre vagas full-stack, frontend e mobile, e sobre projetos freelance ou por contrato envolvendo aplicações web, apps em React Native, backends com Supabase ou funcionalidades de IA. Uma mensagem curta sobre a vaga ou o projeto, a stack e o prazo me ajuda a responder de forma útil e rápida.",
+			"Moro em Vila Velha, Espírito Santo, Brasil (UTC−3) e converso em português ou inglês. Você também encontra meu histórico profissional no LinkedIn e meu código no GitHub."
+		],
+		"channels": "Canais",
+		"email": "E-mail",
+		"location": "Localização"
+	},
+	"Privacy": {
+		"title": "Privacidade",
+		"description": "Quais dados o joaogf.dev coleta, por quê e como pedir informações sobre eles.",
+		"updated": "Última atualização: 4 de dezembro de 2026",
+		"body": [
+			"Este site é um portfólio pessoal. Não tem contas, formulários nem anúncios, e não vende nem compartilha dados pessoais.",
+			"Análise de uso: o site usa o Vercel Web Analytics e o Vercel Speed Insights para contar visualizações de página e medir o desempenho de carregamento. Eles funcionam sem cookies e reportam dados agregados que não identificam visitantes individuais.",
+			"Preferências: o tema escolhido (claro, escuro ou do sistema) fica salvo no armazenamento local do seu navegador, e o idioma escolhido fica em um cookie NEXT_LOCALE para que a página inicial abra no idioma que você selecionou. Nenhum dos dois é usado para rastreamento.",
+			"Hospedagem: o site é hospedado na Vercel, que processa dados comuns de requisição, como endereço IP e user agent, para entregar as páginas e proteger contra abusos.",
+			"E-mail: se você escrever para me@joaogf.dev, uso seu endereço e sua mensagem apenas para responder, e não adiciono você a nenhuma lista de e-mails.",
+			"Dúvidas sobre esta política ou pedidos sobre seus dados podem ser enviados para me@joaogf.dev."
+		]
+	},
+	"NotFound": {
+		"title": "Página não encontrada",
+		"body": "Não existe nenhuma página neste endereço do joaogf.dev. Ela pode ter mudado de lugar ou o link pode estar digitado errado."
 	}
 }
